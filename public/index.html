@@ -28,7 +28,6 @@
     <button class="tab-btn" onclick="openTab('roomtypes')">Roomtypes</button>
     <button class="tab-btn" onclick="openTab('rooms')">Rooms</button>
     <button class="tab-btn" onclick="openTab('bookings')">Bookings</button>
-    <button class="tab-btn" onclick="openTab('availability')">Availability</button>
 </div>
 
 <!-- users -->
@@ -118,28 +117,6 @@
 </div>
 
 <!-- Availability -->
-<div id="availability" class="content">
-    <h3>Availability management</h3>
-    <form action="/api/add/availability" method="POST">
-        <input type="number" name="user_id" placeholder="ID пользователя (необязательно)">
-        <input type="number" name="room_id" placeholder="ID номера" required>
-        <input type="date" name="date" required>
-        <select name="isbooked">
-            <option value="0">Available</option>
-            <option value="1">Booked</option>
-        </select>
-        <button type="submit" class="submit-btn">Send</button>
-    </form>
-    
-    <table id="table-availability">
-        <thead>
-            <tr>
-                <th>ID</th><th>User ID</th><th>Room ID</th><th>Дата</th><th>Статус</th><th>Действие</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-</div>
 
 <script>
     // for availability table
