@@ -1,7 +1,8 @@
 ### Link for site in desc
 Or use from there
 https://booking-connect-orpin.vercel.app/
-Alternative source:
+
+Alt source:
 https://booking-connect-git-main-chaselua.vercel.app/
 
 
