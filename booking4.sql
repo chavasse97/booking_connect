@@ -15,7 +15,7 @@ CREATE TABLE `properties`(
 CREATE TABLE `roomtypes`(
     `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `title` CHAR(255) NOT NULL,
-    `price` FLOAT(53) NOT NULL,
+    `price` DECIMAL(10, 2) NOT NULL,
     `capacity` INT NOT NULL,
     `property_id` INT NOT NULL
 );
@@ -26,13 +26,7 @@ CREATE TABLE `rooms`(
     `roomnumber` INT NOT NULL,
     `status` CHAR(255) NOT NULL
 );
-CREATE TABLE `availability`(
-    `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `user_id` INT NOT NULL,
-    `room_id` INT NOT NULL,
-    `date` DATE NOT NULL,
-    `isbooked` BOOLEAN NOT NULL
-);
+
 CREATE TABLE `bookings`(
     `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `user_id` INT NOT NULL,
@@ -49,12 +43,6 @@ ADD FOREIGN KEY(roomtype_id) REFERENCES roomtypes(id)
 ON UPDATE NO ACTION ON DELETE NO ACTION;
 ALTER TABLE rooms
 ADD FOREIGN KEY(property_id) REFERENCES properties(id)
-ON UPDATE NO ACTION ON DELETE NO ACTION;
-ALTER TABLE availability
-ADD FOREIGN KEY(user_id) REFERENCES users(id)
-ON UPDATE NO ACTION ON DELETE NO ACTION;
-ALTER TABLE availability
-ADD FOREIGN KEY(room_id) REFERENCES rooms(id)
 ON UPDATE NO ACTION ON DELETE NO ACTION;
 ALTER TABLE bookings
 ADD FOREIGN KEY(user_id) REFERENCES users(id)
